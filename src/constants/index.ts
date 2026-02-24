@@ -1,4 +1,29 @@
 import { GraduationCap, School } from "lucide-react";
+import { z } from "zod";
+
+const envSchema = z.object({
+    VITE_CLOUDINARY_UPLOAD_URL: z.string().url().or(z.string().length(0)),
+    VITE_CLOUDINARY_CLOUD_NAME: z.string().min(1),
+    VITE_BACKEND_BASE_URL: z.string().url(),
+    VITE_API_URL: z.string().url(),
+    VITE_ACCESS_TOKEN_KEY: z.string().min(1),
+    VITE_REFRESH_TOKEN_KEY: z.string().min(1),
+    VITE_CLOUDINARY_UPLOAD_PRESET: z.string().min(1),
+});
+
+const getEnvVars = () => {
+    const env = import.meta.env;
+    const result = envSchema.safeParse(env);
+
+    if (!result.success) {
+        console.error("❌ Invalid environment variables:", result.error.format());
+        throw new Error("Invalid environment variables");
+    }
+
+    return result.data;
+};
+
+const envVars = getEnvVars();
 
 export const USER_ROLES = {
     STUDENT: "student",
@@ -55,26 +80,17 @@ export const ALLOWED_TYPES = [
     "image/webp",
 ];
 
-const getEnvVar = (key: string): string => {
-    const env = import.meta.env as Record<string, string | undefined>;
-    const value = env[key];
-    if (!value) {
-        throw new Error(`Missing environment variable: ${key}`);
-    }
-    return value;
-};
+export const CLOUDINARY_UPLOAD_URL = envVars.VITE_CLOUDINARY_UPLOAD_URL;
+export const CLOUDINARY_CLOUD_NAME = envVars.VITE_CLOUDINARY_CLOUD_NAME;
+export const BACKEND_BASE_URL = envVars.VITE_BACKEND_BASE_URL;
 
-export const CLOUDINARY_UPLOAD_URL = getEnvVar("VITE_CLOUDINARY_UPLOAD_URL");
-export const CLOUDINARY_CLOUD_NAME = getEnvVar("VITE_CLOUDINARY_CLOUD_NAME");
-export const BACKEND_BASE_URL = getEnvVar("VITE_BACKEND_BASE_URL");
-
-export const BASE_URL = getEnvVar("VITE_API_URL");
-export const ACCESS_TOKEN_KEY = getEnvVar("VITE_ACCESS_TOKEN_KEY");
-export const REFRESH_TOKEN_KEY = getEnvVar("VITE_REFRESH_TOKEN_KEY");
+export const BASE_URL = envVars.VITE_API_URL;
+export const ACCESS_TOKEN_KEY = envVars.VITE_ACCESS_TOKEN_KEY;
+export const REFRESH_TOKEN_KEY = envVars.VITE_REFRESH_TOKEN_KEY;
 
 export const REFRESH_TOKEN_URL = `${BASE_URL}/refresh-token`;
 
-export const CLOUDINARY_UPLOAD_PRESET = getEnvVar("VITE_CLOUDINARY_UPLOAD_PRESET");
+export const CLOUDINARY_UPLOAD_PRESET = envVars.VITE_CLOUDINARY_UPLOAD_PRESET;
 
 export const teachers = [
     {
