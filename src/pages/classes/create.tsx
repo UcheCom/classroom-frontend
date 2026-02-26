@@ -5,7 +5,7 @@ import {useBack} from "@refinedev/core";
 import {Separator} from "@/components/ui/separator.tsx";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card.tsx";
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
+import { useForm } from "@refinedev/react-hook-form"
 import {classSchema} from "@/lib/schema.ts";
 import * as z from "zod";
 
@@ -75,7 +75,7 @@ const Create = () => {
 
     const bannerPublicId = form.watch('bannerCldPubId');
 
-    const setBannerImage= (file, field) => {
+    const setBannerImage= (file: any, field: any) => {
         if(file) {
             field.onChange(file.url);
             form.setValue('bannerCldPubId', file.publicId, {
@@ -119,7 +119,7 @@ const Create = () => {
                         <form onSubmit={handleSubmit(onSubmit)}
                         className="space-y-5">
                             <FormField
-                                Control={control}
+                                control={control}
                                 name="bannerUrl"
                                 render={({ field }) => (
                                     <FormItem>
@@ -130,7 +130,7 @@ const Create = () => {
                                                 value={field.value ? { url:
                                                 field.value, publicId:
                                                 bannerPublicId ?? ''} : null}
-                                                onChange={(file, field) =>
+                                                onChange={(file: any) =>
                                                     setBannerImage(file,field)}
 
                                             />
